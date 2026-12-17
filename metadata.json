@@ -1,0 +1,6 @@
+{
+  "name": "CampusCare – Smart Campus Complaint Management System",
+  "description": "A modern MERN stack campus complaint management platform with Student, Staff, and Admin dashboards, real-time tracking, analytics, and automated workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

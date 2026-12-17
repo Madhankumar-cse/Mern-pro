@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle animated indigo-violet ambient mesh */
+@keyframes campusGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-campus-mesh {
+  background: linear-gradient(
+    125deg,
+    rgba(79, 70, 229, 0.14),
+    rgba(124, 58, 237, 0.1),
+    rgba(99, 102, 241, 0.06),
+    rgba(139, 92, 246, 0.14)
+  );
+  background-size: 240% 240%;
+  animation: campusGradientShift 16s ease infinite;
+}
+
+.dark .bg-campus-mesh {
+  background: linear-gradient(
+    125deg,
+    rgba(79, 70, 229, 0.22),
+    rgba(124, 58, 237, 0.16),
+    rgba(15, 23, 42, 0.4),
+    rgba(99, 102, 241, 0.2)
+  );
+  background-size: 240% 240%;
+  animation: campusGradientShift 16s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-campus-mesh,
+  .dark .bg-campus-mesh {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.5);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.75);
+}
